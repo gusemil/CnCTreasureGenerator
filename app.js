@@ -205,6 +205,44 @@ function downloadText() {
     URL.revokeObjectURL(link.href);
 }
 
+// ---------- Light / dark theme ----------
+// The starting theme is set by the small script in index.html's <head>. Until the user clicks the
+// toggle, the page follows the browser's dark mode setting (and changes live if that setting changes).
+
+const THEME_KEY = "cncTheme";
+const themeToggle = document.getElementById("theme-toggle");
+const darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+function savedTheme() {
+    try {
+        const theme = localStorage.getItem(THEME_KEY);
+        return theme === "light" || theme === "dark" ? theme : null;
+    } catch (e) {
+        return null;
+    }
+}
+
+function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    themeToggle.setAttribute("aria-label", label);
+    themeToggle.title = label;
+}
+
+themeToggle.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* storage unavailable: still switches */ }
+});
+
+if (darkQuery) {
+    darkQuery.addEventListener("change", (event) => {
+        if (!savedTheme()) applyTheme(event.matches ? "dark" : "light");
+    });
+}
+
+applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+
 // ---------- Start ----------
 
 loadSettings();

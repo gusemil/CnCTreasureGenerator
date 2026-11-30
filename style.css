@@ -7,6 +7,34 @@
     --gold: #a87b1d;
     --border: #8a6a3c;
     --night: #1d1712;
+    --night-glow: #3a2c20;
+    --scroll-highlight: rgba(255, 248, 225, 0.7);
+    --scroll-shade: rgba(140, 100, 40, 0.25);
+    --panel-bg: rgba(255, 250, 235, 0.35);
+    --input-bg: #fbf3dc;
+    --log-bg: rgba(255, 250, 235, 0.6);
+    --title-shadow: 1px 1px 0 rgba(255, 255, 255, 0.4);
+    color-scheme: light;
+}
+
+/* Night theme: the same scroll, read by candlelight */
+:root[data-theme="dark"] {
+    --parchment: #2b231b;
+    --parchment-dark: #1f1913;
+    --ink: #eadcbf;
+    --ink-faded: #b8a27e;
+    --blood: #e08a70;
+    --gold: #e6b955;
+    --border: #7d6038;
+    --night: #0a0806;
+    --night-glow: #1f1710;
+    --scroll-highlight: rgba(255, 196, 110, 0.08);
+    --scroll-shade: rgba(0, 0, 0, 0.35);
+    --panel-bg: rgba(0, 0, 0, 0.2);
+    --input-bg: #1a150f;
+    --log-bg: rgba(0, 0, 0, 0.3);
+    --title-shadow: 1px 1px 0 rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -16,7 +44,7 @@ body {
     padding: 32px 16px 64px;
     min-height: 100vh;
     background:
-        radial-gradient(ellipse at center, #3a2c20 0%, var(--night) 75%);
+        radial-gradient(ellipse at center, var(--night-glow) 0%, var(--night) 75%);
     color: var(--ink);
     font-family: "IM Fell English", Georgia, "Times New Roman", serif;
     font-size: 18px;
@@ -24,12 +52,13 @@ body {
 }
 
 .scroll {
+    position: relative;
     max-width: 760px;
     margin: 0 auto;
     padding: 40px 48px 48px;
     background:
-        radial-gradient(ellipse at top left, rgba(255, 248, 225, 0.7), transparent 60%),
-        radial-gradient(ellipse at bottom right, rgba(140, 100, 40, 0.25), transparent 60%),
+        radial-gradient(ellipse at top left, var(--scroll-highlight), transparent 60%),
+        radial-gradient(ellipse at bottom right, var(--scroll-shade), transparent 60%),
         var(--parchment);
     border: 3px double var(--border);
     border-radius: 6px;
@@ -48,7 +77,7 @@ h1 {
     font-weight: 800;
     letter-spacing: 0.06em;
     color: var(--blood);
-    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.4);
+    text-shadow: var(--title-shadow);
 }
 
 .subtitle {
@@ -67,7 +96,7 @@ fieldset {
     padding: 12px 18px 14px;
     border: 1px solid var(--border);
     border-radius: 4px;
-    background: rgba(255, 250, 235, 0.35);
+    background: var(--panel-bg);
 }
 
 legend {
@@ -87,7 +116,7 @@ legend {
 .field select, .field input[type="number"] {
     font: inherit;
     color: var(--ink);
-    background: #fbf3dc;
+    background: var(--input-bg);
     border: 1px solid var(--border);
     border-radius: 3px;
     padding: 2px 6px;
@@ -105,7 +134,7 @@ button {
     font-weight: 600;
     letter-spacing: 0.08em;
     color: #f6e7c4;
-    background: linear-gradient(#8e2a1a, var(--blood));
+    background: linear-gradient(#8e2a1a, #7a1f12);
     border: 2px solid #4d130a;
     border-radius: 40px;
     box-shadow: 0 3px 0 #4d130a, 0 6px 14px rgba(0, 0, 0, 0.35);
@@ -182,13 +211,40 @@ details.log pre {
     font-size: 0.78rem;
     line-height: 1.35;
     white-space: pre-wrap;
-    background: rgba(255, 250, 235, 0.6);
+    background: var(--log-bg);
     border: 1px solid var(--border);
 }
+
+/* Light / dark toggle in the scroll's top-right corner */
+button.theme-toggle {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    margin: 0;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    font-family: Georgia, "Segoe UI Symbol", serif;
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--ink);
+    background: var(--parchment-dark);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    box-shadow: none;
+}
+button.theme-toggle:active { transform: none; box-shadow: none; }
+button.theme-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.theme-toggle .icon-sun { display: none; color: var(--gold); }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: inline; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
 .error { color: var(--blood); font-weight: bold; text-align: center; }
 
 @media (max-width: 560px) {
     body { padding: 16px 16px 40px; font-size: 17px; }
     .scroll { padding: 26px 18px 30px; }
+    button.theme-toggle { top: 8px; right: 8px; width: 34px; height: 34px; font-size: 1.05rem; }
 }

@@ -3,7 +3,20 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
     <title>C&amp;C Treasure Generator</title>
+    <script>
+        // Set the theme before the page draws, so it never flashes the wrong colours.
+        // A saved choice wins; otherwise follow the browser's dark mode setting.
+        (function () {
+            var theme = null;
+            try { theme = localStorage.getItem("cncTheme"); } catch (e) {}
+            if (theme !== "light" && theme !== "dark") {
+                theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
@@ -11,6 +24,10 @@
 </head>
 <body>
     <main class="scroll">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <span class="icon-moon" aria-hidden="true">&#9790;</span>
+            <span class="icon-sun" aria-hidden="true">&#9728;</span>
+        </button>
         <header>
             <h1>Castles &amp; Crusades</h1>
             <p class="subtitle">Treasure Generator</p>
