@@ -12,6 +12,7 @@ const lairBox = document.getElementById("lair");
 const hoardBox = document.getElementById("hoard");
 const sentientInput = document.getElementById("sentient");
 const showLogBox = document.getElementById("show-log");
+const weaponTypesBox = document.getElementById("weapon-types");
 const rollButton = document.getElementById("roll-button");
 const output = document.getElementById("output");
 
@@ -43,6 +44,7 @@ function loadSettings() {
         lairBox.checked = saved.lair !== false;
         hoardBox.checked = !!saved.hoard;
         showLogBox.checked = !!saved.showLog;
+        weaponTypesBox.checked = saved.rollWeaponTypes !== false;
         // The sentient chance is not remembered: every visit starts at 0%
     } catch (e) { /* Storage unavailable: keep the defaults */ }
 }
@@ -64,6 +66,7 @@ function readOptions() {
         hoard: lairBox.checked && hoardBox.checked,
         sentient: sentient,
         showLog: showLogBox.checked,
+        rollWeaponTypes: weaponTypesBox.checked,
     };
 }
 

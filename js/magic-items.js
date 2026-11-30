@@ -290,14 +290,14 @@ const MagicItems = {
 
         switch (weaponType) {
             case "Swords":
-                weapon = MagicItems.rollBonusWeapon(MagicItems.rollSwordType(), 324);
+                weapon = MagicItems.rollBonusWeapon(WeaponTypes.resolveName(MagicItems.rollSwordType()), 324);
                 break;
             case "Special Sword":
                 weapon = rollItem(MagicItems.specialSwords, "Table 4.3C Special Swords");
-                addNote(weapon, "Sword type: " + MagicItems.rollSwordType());
+                addNote(weapon, "Sword type: " + WeaponTypes.resolveName(MagicItems.rollSwordType()));
                 break;
             case "Miscellaneous Weapons":
-                weapon = MagicItems.rollBonusWeapon(MagicItems.rollMiscWeaponType(), 325);
+                weapon = MagicItems.rollBonusWeapon(WeaponTypes.resolveName(MagicItems.rollMiscWeaponType()), 325);
                 break;
             default:
                 weapon = rollItem(MagicItems.specialMiscWeapons, "Table 4.3E Special Miscellaneous Weapons");
@@ -325,6 +325,6 @@ const MagicItems = {
     },
 
     addMiscWeaponType(item) {
-        addNote(item, "Weapon type: " + MagicItems.rollMiscWeaponType());
+        addNote(item, "Weapon type: " + WeaponTypes.resolveName(MagicItems.rollMiscWeaponType()));
     },
 };

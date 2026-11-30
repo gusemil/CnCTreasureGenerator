@@ -70,6 +70,11 @@
                     <span class="percent"><input type="number" id="sentient" name="sentient" min="0" max="100" value="0" inputmode="numeric"> %</span>
                 </label>
                 <label class="check">
+                    <input type="checkbox" id="weapon-types" name="rollWeaponTypes" checked>
+                    Roll weapon types
+                    <small>A plain &ldquo;Bow&rdquo;, &ldquo;Sword&rdquo;, &ldquo;Mace&rdquo; and so on becomes a specific type from the Players Handbook (Long Bow, Falchion, Heavy Mace&hellip;). Off: the type is the Castle Keeper&rsquo;s choice.</small>
+                </label>
+                <label class="check">
                     <input type="checkbox" id="show-log" name="showLog">
                     Show every die roll
                 </label>
@@ -83,6 +88,7 @@
 
     <!-- Treasure rules (order matters: later files use the earlier ones) -->
     <script src="js/dice.js"></script>
+    <script src="js/weapon-types.js"></script>
     <script src="js/sub-rolls.js"></script>
     <script src="js/sentient-items.js"></script>
     <script src="js/scroll-spells.js"></script>

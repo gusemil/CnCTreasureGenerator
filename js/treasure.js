@@ -206,7 +206,8 @@ const TreasureGenerator = {
     inLair: true,
     isHoard: false,
 
-    // options: level (0-18, 0 = Nil), random (roll the level 1-18 instead), lair, hoard, sentient (% chance)
+    // options: level (0-18, 0 = Nil), random (roll the level 1-18 instead), lair, hoard, sentient (% chance),
+    // rollWeaponTypes (roll generic weapons like "Sword" into a handbook type; default on)
     roll(options) {
         const level = options.level;
         const sentient = options.sentient || 0;
@@ -217,6 +218,7 @@ const TreasureGenerator = {
 
         RollLog.clear();
         SentientItems.chancePercent = sentient;
+        WeaponTypes.rollTypes = options.rollWeaponTypes !== false;
         const treasureLevel = options.random ? rollNumber(1, MAX_TREASURE_LEVEL) : level;
 
         this.inLair = options.lair !== false;
