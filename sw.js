@@ -9,7 +9,7 @@
 // When you deploy: bump VERSION. That re-downloads everything in one go and deletes the old copy.
 // When you add a file: add it to FILES, or it won't be available offline until it has been loaded once.
 
-const VERSION = "1";
+const VERSION = "2";
 
 // Every project on gusemil.github.io shares one browser storage, so only ever touch caches with this prefix
 const CACHE_PREFIX = "cnc-treasure-generator-";

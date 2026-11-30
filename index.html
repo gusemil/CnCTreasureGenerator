@@ -92,6 +92,19 @@
         </form>
 
         <section id="output" aria-live="polite" hidden></section>
+
+        <!-- Install as an app: shown by app.js, hidden when already running as the installed app -->
+        <footer id="install-footer" class="install-footer" hidden>
+            <button type="button" id="install-button" class="small" hidden>&#10515; Install as an app</button>
+            <details id="install-help">
+                <summary>Works offline &ndash; install it as an app</summary>
+                <ul>
+                    <li><strong>iPhone / iPad:</strong> in Safari, tap Share, then <em>Add to Home Screen</em>.</li>
+                    <li><strong>Android:</strong> open this page in Chrome, Edge or Samsung Internet, then choose <em>Install app</em> from the menu.</li>
+                    <li><strong>Computer:</strong> in Chrome or Edge, click the install icon at the right end of the address bar.</li>
+                </ul>
+            </details>
+        </footer>
     </main>
 
     <!-- Treasure rules (order matters: later files use the earlier ones) -->

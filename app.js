@@ -259,6 +259,49 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     });
 }
 
+// ---------- "Install as an app" footer ----------
+// Chrome, Edge and Samsung Internet fire beforeinstallprompt when the site can be installed: then the footer
+// shows a one-tap install button (this also stops Chrome's own install bar popping up). Other browsers
+// (Safari, Firefox, DuckDuckGo) never fire it, so they get short how-to instructions instead.
+// Inside the installed app the footer stays hidden.
+
+const installFooter = document.getElementById("install-footer");
+const installButton = document.getElementById("install-button");
+const installHelp = document.getElementById("install-help");
+let installPrompt = null;
+
+function runningAsApp() {
+    return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+}
+
+function updateInstallFooter() {
+    installFooter.hidden = runningAsApp();
+    installButton.hidden = !installPrompt;
+    installHelp.hidden = !!installPrompt;
+}
+
+window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installPrompt = event;
+    updateInstallFooter();
+});
+
+installButton.addEventListener("click", async () => {
+    if (!installPrompt) return;
+    const prompt = installPrompt;
+    installPrompt = null; // each prompt can only be shown once
+    prompt.prompt();
+    await prompt.userChoice;
+    updateInstallFooter();
+});
+
+window.addEventListener("appinstalled", () => {
+    installPrompt = null;
+    installFooter.hidden = true;
+});
+
+updateInstallFooter();
+
 // ---------- Start ----------
 
 loadSettings();

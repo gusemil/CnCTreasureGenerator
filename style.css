@@ -65,6 +65,9 @@
 
 * { box-sizing: border-box; }
 
+/* Elements hidden from app.js stay hidden even when a class gives them a display value */
+[hidden] { display: none !important; }
+
 body {
     margin: 0;
     padding: 32px 16px 64px;
@@ -240,6 +243,26 @@ details.log pre {
     background: var(--log-bg);
     border: 1px solid var(--border);
 }
+
+/* Install as an app (bottom of the scroll) */
+.install-footer {
+    margin-top: 32px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--ink-faded);
+}
+.install-footer summary { cursor: pointer; font-style: italic; }
+.install-footer summary:hover { color: var(--ink); }
+.install-footer ul {
+    margin: 10px auto 0;
+    max-width: 520px;
+    padding-left: 22px;
+    text-align: left;
+}
+.install-footer li { margin-bottom: 4px; }
+.install-footer strong { color: var(--ink); }
 
 /* Light / dark toggle in the scroll's top-right corner */
 button.theme-toggle {
