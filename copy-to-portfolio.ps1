@@ -16,7 +16,7 @@ $target = Join-Path $portfolio $FolderName
 # Replace the old copy completely, so files removed here are removed there too
 if (Test-Path $target) { Remove-Item -Recurse -Force $target }
 New-Item -ItemType Directory -Path $target | Out-Null
-foreach ($file in "index.html", "style.css", "app.js", "js") {
+foreach ($file in "index.html", "style.css", "app.js", "manifest.json", "sw.js", "js", "fonts", "icons") {
     Copy-Item -Recurse -Path (Join-Path $PSScriptRoot $file) -Destination $target
 }
 

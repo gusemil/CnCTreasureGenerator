@@ -230,6 +230,9 @@ function applyTheme(theme) {
     const label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
     themeToggle.setAttribute("aria-label", label);
     themeToggle.title = label;
+    // Colour of the phone's status bar / the installed app's title bar
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = theme === "dark" ? "#0a0806" : "#1d1712";
 }
 
 themeToggle.addEventListener("click", () => {
@@ -245,6 +248,16 @@ if (darkQuery) {
 }
 
 applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+
+// ---------- Installable app ----------
+// The service worker (sw.js) saves the files on the device so the app can be installed and used offline.
+// Browsers only allow it over http(s), so it is skipped when index.html is opened straight from disk.
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(error => console.warn("Offline support unavailable:", error));
+    });
+}
 
 // ---------- Start ----------
 
